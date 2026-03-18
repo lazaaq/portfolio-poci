@@ -1,240 +1,754 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" class="h-full">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Login | POCI – BPS Kab. Tegal</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<style>
-:root { --amber: #92400e; --amber-light: #d97706; }
-*, *::before, *::after { box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: #f9fafb; color: #111827; }
-a { text-decoration: none; color: inherit; }
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Login | POCI – BPS Kab. Tegal</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script
+            defer
+            src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+        ></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+        <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+        <script src="https://code.highcharts.com/highcharts.js"></script>
+        <style>
+            :root {
+                --amber: #92400e;
+                --amber-light: #d97706;
+            }
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            body {
+                font-family: "Inter", sans-serif;
+                background: #f9fafb;
+                color: #111827;
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
 
-/* ── Sidebar ── */
-.sidebar {
-    position: fixed; top: 0; left: 0; bottom: 0;
-    width: 260px; background: #92400e;
-    display: flex; flex-direction: column; z-index: 40;
-    overflow-y: auto; transition: transform .3s;
-}
-.sidebar-logo {
-    display: flex; align-items: center; gap: .85rem;
-    padding: 1.25rem 1.25rem 1rem;
-    border-bottom: 1px solid rgba(255,255,255,.15);
-    text-decoration: none;
-}
-.sidebar-logo-icon {
-    width: 44px; height: 44px; border-radius: 10px;
-    background: rgba(255,255,255,.18);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.35rem; flex-shrink: 0;
-}
-.sidebar-brand { color: white; font-size: .85rem; line-height: 1.35; }
-.sidebar-brand strong { font-weight: 800; font-size: 1rem; display: block; }
-.sidebar-nav { padding: .85rem .85rem; flex: 1; }
-.nav-group-label {
-    font-size: .65rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .1em; color: rgba(255,255,255,.4);
-    padding: .75rem .5rem .3rem;
-}
-.nav-link {
-    display: flex; align-items: center; gap: .65rem;
-    padding: .6rem .85rem; border-radius: 10px;
-    color: rgba(255,255,255,.78); font-size: .82rem; font-weight: 500;
-    transition: all .18s; margin-bottom: 2px;
-}
-.nav-link:hover, .nav-link.active {
-    background: rgba(255,255,255,.16); color: white;
-}
-.nav-link svg { width: 17px; height: 17px; flex-shrink: 0; opacity: .85; }
-.sidebar-user {
-    padding: .85rem;
-    border-top: 1px solid rgba(255,255,255,.15);
-}
-.user-chip {
-    display: flex; align-items: center; gap: .65rem;
-    padding: .5rem .75rem; border-radius: 10px;
-    color: rgba(255,255,255,.85); font-size: .78rem;
-}
-.user-avatar {
-    width: 30px; height: 30px; border-radius: 50%;
-    background: rgba(255,255,255,.22);
-    display: flex; align-items: center; justify-content: center;
-    font-size: .78rem; font-weight: 800; color: white; flex-shrink: 0;
-}
+            /* ── Sidebar ── */
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 260px;
+                background: #92400e;
+                display: flex;
+                flex-direction: column;
+                z-index: 40;
+                overflow-y: auto;
+                transition: transform 0.3s;
+            }
+            .sidebar-logo {
+                display: flex;
+                align-items: center;
+                gap: 0.85rem;
+                padding: 1.25rem 1.25rem 1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                text-decoration: none;
+            }
+            .sidebar-logo-icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.18);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.35rem;
+                flex-shrink: 0;
+            }
+            .sidebar-brand {
+                color: white;
+                font-size: 0.85rem;
+                line-height: 1.35;
+            }
+            .sidebar-brand strong {
+                font-weight: 800;
+                font-size: 1rem;
+                display: block;
+            }
+            .sidebar-nav {
+                padding: 0.85rem 0.85rem;
+                flex: 1;
+            }
+            .nav-group-label {
+                font-size: 0.65rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                color: rgba(255, 255, 255, 0.4);
+                padding: 0.75rem 0.5rem 0.3rem;
+            }
+            .nav-link {
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+                padding: 0.6rem 0.85rem;
+                border-radius: 10px;
+                color: rgba(255, 255, 255, 0.78);
+                font-size: 0.82rem;
+                font-weight: 500;
+                transition: all 0.18s;
+                margin-bottom: 2px;
+            }
+            .nav-link:hover,
+            .nav-link.active {
+                background: rgba(255, 255, 255, 0.16);
+                color: white;
+            }
+            .nav-link svg {
+                width: 17px;
+                height: 17px;
+                flex-shrink: 0;
+                opacity: 0.85;
+            }
+            .sidebar-user {
+                padding: 0.85rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+            }
+            .user-chip {
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+                padding: 0.5rem 0.75rem;
+                border-radius: 10px;
+                color: rgba(255, 255, 255, 0.85);
+                font-size: 0.78rem;
+            }
+            .user-avatar {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.22);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.78rem;
+                font-weight: 800;
+                color: white;
+                flex-shrink: 0;
+            }
 
-/* ── Top header ── */
-.top-header {
-    position: sticky; top: 0; z-index: 30;
-    background: white; border-bottom: 1px solid #e5e7eb;
-    display: flex; align-items: center; gap: 1rem;
-    padding: .7rem 1.5rem;
-}
-.breadcrumb { font-size: .78rem; color: #6b7280; }
-.breadcrumb a { color: #92400e; font-weight: 500; }
-.breadcrumb a:hover { text-decoration: underline; }
-.header-right { margin-left: auto; display: flex; align-items: center; gap: .75rem; }
-.header-avatar {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: #fef3c7; color: #92400e; font-size: .8rem; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; cursor: pointer;
-}
+            /* ── Top header ── */
+            .top-header {
+                position: sticky;
+                top: 0;
+                z-index: 30;
+                background: white;
+                border-bottom: 1px solid #e5e7eb;
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 0.7rem 1.5rem;
+            }
+            .breadcrumb {
+                font-size: 0.78rem;
+                color: #6b7280;
+            }
+            .breadcrumb a {
+                color: #92400e;
+                font-weight: 500;
+            }
+            .breadcrumb a:hover {
+                text-decoration: underline;
+            }
+            .header-right {
+                margin-left: auto;
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+            .header-avatar {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: #fef3c7;
+                color: #92400e;
+                font-size: 0.8rem;
+                font-weight: 800;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
 
-/* ── Layout ── */
-.page-wrapper { display: flex; min-height: 100vh; }
-.main-area { margin-left: 260px; flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.main-content { padding: 1.5rem 1.75rem; flex: 1; }
+            /* ── Layout ── */
+            .page-wrapper {
+                display: flex;
+                min-height: 100vh;
+            }
+            .main-area {
+                margin-left: 260px;
+                flex: 1;
+                min-width: 0;
+                display: flex;
+                flex-direction: column;
+            }
+            .main-content {
+                padding: 1.5rem 1.75rem;
+                flex: 1;
+            }
 
-/* ── Cards ── */
-.card {
-    background: white; border-radius: 16px;
-    border: 1px solid #e5e7eb; overflow: hidden;
-}
-.card-header {
-    padding: .9rem 1.25rem; border-bottom: 1px solid #f3f4f6;
-    display: flex; align-items: center; justify-content: space-between;
-}
-.card-header h3 { font-size: .95rem; font-weight: 700; color: #111827; margin: 0; }
-.card-body { padding: 1.25rem; }
+            /* ── Cards ── */
+            .card {
+                background: white;
+                border-radius: 16px;
+                border: 1px solid #e5e7eb;
+                overflow: hidden;
+            }
+            .card-header {
+                padding: 0.9rem 1.25rem;
+                border-bottom: 1px solid #f3f4f6;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .card-header h3 {
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: #111827;
+                margin: 0;
+            }
+            .card-body {
+                padding: 1.25rem;
+            }
 
-/* ── Stat cards ── */
-.stat-card {
-    background: white; border-radius: 16px;
-    border: 1px solid #e5e7eb; padding: 1.25rem;
-}
-.stat-icon {
-    width: 46px; height: 46px; border-radius: 11px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; margin-bottom: .85rem;
-}
-.stat-label { font-size: .72rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .05em; }
-.stat-value { font-size: 1.85rem; font-weight: 800; color: #111827; line-height: 1.15; margin-top: .2rem; }
+            /* ── Stat cards ── */
+            .stat-card {
+                background: white;
+                border-radius: 16px;
+                border: 1px solid #e5e7eb;
+                padding: 1.25rem;
+            }
+            .stat-icon {
+                width: 46px;
+                height: 46px;
+                border-radius: 11px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                margin-bottom: 0.85rem;
+            }
+            .stat-label {
+                font-size: 0.72rem;
+                font-weight: 600;
+                color: #6b7280;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+            .stat-value {
+                font-size: 1.85rem;
+                font-weight: 800;
+                color: #111827;
+                line-height: 1.15;
+                margin-top: 0.2rem;
+            }
 
-/* ── Buttons ── */
-.btn { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem; border-radius: 9px; font-size: .82rem; font-weight: 600; cursor: pointer; border: none; transition: all .18s; }
-.btn-amber { background: #92400e; color: white; }
-.btn-amber:hover { background: #78350f; }
-.btn-green { background: #16a34a; color: white; }
-.btn-green:hover { background: #15803d; }
-.btn-yellow { background: #d97706; color: white; }
-.btn-yellow:hover { background: #b45309; }
-.btn-red   { background: #dc2626; color: white; }
-.btn-red:hover { background: #b91c1c; }
-.btn-blue  { background: #2563eb; color: white; }
-.btn-blue:hover { background: #1d4ed8; }
-.btn-outline { background: white; border: 1px solid #d1d5db; color: #374151; }
-.btn-outline:hover { border-color: #92400e; color: #92400e; }
-.btn svg { width: 15px; height: 15px; }
+            /* ── Buttons ── */
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.5rem 1rem;
+                border-radius: 9px;
+                font-size: 0.82rem;
+                font-weight: 600;
+                cursor: pointer;
+                border: none;
+                transition: all 0.18s;
+            }
+            .btn-amber {
+                background: #92400e;
+                color: white;
+            }
+            .btn-amber:hover {
+                background: #78350f;
+            }
+            .btn-green {
+                background: #16a34a;
+                color: white;
+            }
+            .btn-green:hover {
+                background: #15803d;
+            }
+            .btn-yellow {
+                background: #d97706;
+                color: white;
+            }
+            .btn-yellow:hover {
+                background: #b45309;
+            }
+            .btn-red {
+                background: #dc2626;
+                color: white;
+            }
+            .btn-red:hover {
+                background: #b91c1c;
+            }
+            .btn-blue {
+                background: #2563eb;
+                color: white;
+            }
+            .btn-blue:hover {
+                background: #1d4ed8;
+            }
+            .btn-outline {
+                background: white;
+                border: 1px solid #d1d5db;
+                color: #374151;
+            }
+            .btn-outline:hover {
+                border-color: #92400e;
+                color: #92400e;
+            }
+            .btn svg {
+                width: 15px;
+                height: 15px;
+            }
 
-/* ── Table ── */
-.data-table { width: 100%; border-collapse: collapse; }
-.data-table thead tr { background: #b45309; }
-.data-table thead th { padding: .65rem 1rem; text-align: left; font-size: .73rem; font-weight: 700; color: white; text-transform: uppercase; letter-spacing: .06em; border-right: 1px solid rgba(255,255,255,.2); }
-.data-table tbody tr { border-bottom: 1px solid #f3f4f6; transition: background .15s; }
-.data-table tbody tr:hover { background: #fffbeb; }
-.data-table tbody td { padding: .7rem 1rem; font-size: .83rem; color: #374151; vertical-align: middle; }
-.data-table tbody tr:nth-child(odd) td { background: #fef9f0; }
-.data-table tbody tr:nth-child(even) td { background: white; }
-.data-table tbody tr:hover td { background: #fef3c7 !important; }
+            /* ── Table ── */
+            .data-table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .data-table thead tr {
+                background: #b45309;
+            }
+            .data-table thead th {
+                padding: 0.65rem 1rem;
+                text-align: left;
+                font-size: 0.73rem;
+                font-weight: 700;
+                color: white;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                border-right: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            .data-table tbody tr {
+                border-bottom: 1px solid #f3f4f6;
+                transition: background 0.15s;
+            }
+            .data-table tbody tr:hover {
+                background: #fffbeb;
+            }
+            .data-table tbody td {
+                padding: 0.7rem 1rem;
+                font-size: 0.83rem;
+                color: #374151;
+                vertical-align: middle;
+            }
+            .data-table tbody tr:nth-child(odd) td {
+                background: #fef9f0;
+            }
+            .data-table tbody tr:nth-child(even) td {
+                background: white;
+            }
+            .data-table tbody tr:hover td {
+                background: #fef3c7 !important;
+            }
 
-/* ── Badges ── */
-.badge { display: inline-flex; align-items: center; padding: .2rem .7rem; border-radius: 9999px; font-size: .7rem; font-weight: 700; }
-.badge-green   { background: #dcfce7; color: #16a34a; }
-.badge-yellow  { background: #fef9c3; color: #ca8a04; }
-.badge-red     { background: #fee2e2; color: #dc2626; }
-.badge-blue    { background: #dbeafe; color: #2563eb; }
-.badge-gray    { background: #f3f4f6; color: #6b7280; }
-.badge-amber   { background: #fef3c7; color: #92400e; }
+            /* ── Badges ── */
+            .badge {
+                display: inline-flex;
+                align-items: center;
+                padding: 0.2rem 0.7rem;
+                border-radius: 9999px;
+                font-size: 0.7rem;
+                font-weight: 700;
+            }
+            .badge-green {
+                background: #dcfce7;
+                color: #16a34a;
+            }
+            .badge-yellow {
+                background: #fef9c3;
+                color: #ca8a04;
+            }
+            .badge-red {
+                background: #fee2e2;
+                color: #dc2626;
+            }
+            .badge-blue {
+                background: #dbeafe;
+                color: #2563eb;
+            }
+            .badge-gray {
+                background: #f3f4f6;
+                color: #6b7280;
+            }
+            .badge-amber {
+                background: #fef3c7;
+                color: #92400e;
+            }
 
-/* ── Form ── */
-.form-group { margin-bottom: 1rem; }
-.form-label { display: block; font-size: .82rem; font-weight: 600; color: #374151; margin-bottom: .4rem; }
-.form-label span { color: #ef4444; }
-.form-input {
-    width: 100%; border: 1px solid #d1d5db; border-radius: 9px;
-    padding: .6rem .85rem; font-size: .85rem; outline: none;
-    font-family: inherit; background: white; transition: border .15s;
-}
-.form-input:focus { border-color: #92400e; box-shadow: 0 0 0 3px rgba(146,64,14,.1); }
-.form-select { width: 100%; border: 1px solid #d1d5db; border-radius: 9px; padding: .6rem .85rem; font-size: .85rem; outline: none; font-family: inherit; }
-.form-input:disabled, .form-input[readonly] { background: #f9fafb; color: #6b7280; }
+            /* ── Form ── */
+            .form-group {
+                margin-bottom: 1rem;
+            }
+            .form-label {
+                display: block;
+                font-size: 0.82rem;
+                font-weight: 600;
+                color: #374151;
+                margin-bottom: 0.4rem;
+            }
+            .form-label span {
+                color: #ef4444;
+            }
+            .form-input {
+                width: 100%;
+                border: 1px solid #d1d5db;
+                border-radius: 9px;
+                padding: 0.6rem 0.85rem;
+                font-size: 0.85rem;
+                outline: none;
+                font-family: inherit;
+                background: white;
+                transition: border 0.15s;
+            }
+            .form-input:focus {
+                border-color: #92400e;
+                box-shadow: 0 0 0 3px rgba(146, 64, 14, 0.1);
+            }
+            .form-select {
+                width: 100%;
+                border: 1px solid #d1d5db;
+                border-radius: 9px;
+                padding: 0.6rem 0.85rem;
+                font-size: 0.85rem;
+                outline: none;
+                font-family: inherit;
+            }
+            .form-input:disabled,
+            .form-input[readonly] {
+                background: #f9fafb;
+                color: #6b7280;
+            }
 
-/* ── Detail grid ── */
-.detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85rem; }
-.detail-item { background: #f9fafb; border-radius: 10px; padding: .85rem; }
-.detail-item .detail-label { font-size: .72rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .04em; margin-bottom: .3rem; }
-.detail-item .detail-value { font-size: .9rem; font-weight: 600; color: #111827; }
+            /* ── Detail grid ── */
+            .detail-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.85rem;
+            }
+            .detail-item {
+                background: #f9fafb;
+                border-radius: 10px;
+                padding: 0.85rem;
+            }
+            .detail-item .detail-label {
+                font-size: 0.72rem;
+                font-weight: 600;
+                color: #6b7280;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+                margin-bottom: 0.3rem;
+            }
+            .detail-item .detail-value {
+                font-size: 0.9rem;
+                font-weight: 600;
+                color: #111827;
+            }
 
-/* ── Demo badge ── */
-.demo-badge {
-    position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 9999;
-    background: #92400e; color: white;
-    padding: 5px 14px; border-radius: 9999px;
-    font-size: 11.5px; font-weight: 700;
-    box-shadow: 0 4px 12px rgba(146,64,14,.4);
-}
+            /* ── Demo badge ── */
+            .demo-badge {
+                position: fixed;
+                bottom: 1.25rem;
+                right: 1.25rem;
+                z-index: 9999;
+                background: #92400e;
+                color: white;
+                padding: 5px 14px;
+                border-radius: 9999px;
+                font-size: 11.5px;
+                font-weight: 700;
+                box-shadow: 0 4px 12px rgba(146, 64, 14, 0.4);
+            }
 
-/* ── Demo note ── */
-.demo-note {
-    background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px;
-    padding: .6rem 1rem; font-size: .78rem; color: #92400e; margin-bottom: 1rem;
-}
+            /* ── Demo note ── */
+            .demo-note {
+                background: #fffbeb;
+                border: 1px solid #fcd34d;
+                border-radius: 10px;
+                padding: 0.6rem 1rem;
+                font-size: 0.78rem;
+                color: #92400e;
+                margin-bottom: 1rem;
+            }
 
-/* ── Progress ── */
-.progress-bar { height: 8px; border-radius: 9999px; background: #e5e7eb; overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg,#92400e,#d97706); }
+            /* ── Progress ── */
+            .progress-bar {
+                height: 8px;
+                border-radius: 9999px;
+                background: #e5e7eb;
+                overflow: hidden;
+            }
+            .progress-fill {
+                height: 100%;
+                border-radius: 9999px;
+                background: linear-gradient(90deg, #92400e, #d97706);
+            }
 
-/* ── Page title ── */
-.page-title { font-size: 1.4rem; font-weight: 800; color: #111827; margin-bottom: .25rem; }
-.page-sub   { font-size: .82rem; color: #6b7280; }
-</style>
-</head>
-<body class="bg-gray-50">
-
-<div style="min-height:100vh;display:flex;">
-    <div style="flex:1;background:linear-gradient(135deg,#92400e 0%,#b45309 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;color:white;text-align:center;">
-        <div style="font-size:4rem;margin-bottom:1rem;">📦</div>
-        <h1 style="font-size:2.2rem;font-weight:800;letter-spacing:.04em;margin-bottom:.5rem;">POCI</h1>
-        <p style="font-size:.9rem;opacity:.85;line-height:1.65;">Pengelolaan Operasional<br>Catatan Inventaris<br>BPS Kabupaten Tegal</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem;width:100%;max-width:300px;">
-            <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem;"><div style="font-size:1.35rem;font-weight:800;">156</div><div style="font-size:.7rem;opacity:.7;margin-top:.2rem;">Total Barang</div></div><div style="background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem;"><div style="font-size:1.35rem;font-weight:800;">48</div><div style="font-size:.7rem;opacity:.7;margin-top:.2rem;">Peminjaman</div></div><div style="background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem;"><div style="font-size:1.35rem;font-weight:800;">12</div><div style="font-size:.7rem;opacity:.7;margin-top:.2rem;">Pengguna</div></div><div style="background:rgba(255,255,255,.12);border-radius:12px;padding:.85rem;"><div style="font-size:1.35rem;font-weight:800;">6</div><div style="font-size:.7rem;opacity:.7;margin-top:.2rem;">Kategori</div></div>
-        </div>
-    </div>
-    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:3rem;background:white;">
-        <div style="width:100%;max-width:380px;">
-            <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Badan_Pusat_Statistik.svg/240px-Badan_Pusat_Statistik.svg.png" style="height:38px;width:auto;" alt="BPS">
-                <div>
-                    <div style="font-size:.85rem;font-weight:700;color:#111827;">Badan Pusat Statistik</div>
-                    <div style="font-size:.72rem;color:#6b7280;">Kabupaten Tegal</div>
+            /* ── Page title ── */
+            .page-title {
+                font-size: 1.4rem;
+                font-weight: 800;
+                color: #111827;
+                margin-bottom: 0.25rem;
+            }
+            .page-sub {
+                font-size: 0.82rem;
+                color: #6b7280;
+            }
+        </style>
+    </head>
+    <body class="bg-gray-50">
+        <div style="min-height: 100vh; display: flex">
+            <div
+                style="
+                    flex: 1;
+                    background: linear-gradient(
+                        135deg,
+                        #92400e 0%,
+                        #b45309 100%
+                    );
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 3rem;
+                    color: white;
+                    text-align: center;
+                "
+            >
+                <div style="font-size: 4rem; margin-bottom: 1rem">
+                    <img
+                        src="/images/logo-icon.png"
+                        alt=""
+                        style="width: 300px; height: 300px; padding-left: 20px"
+                    />
+                </div>
+                <h1
+                    style="
+                        font-size: 2.2rem;
+                        font-weight: 800;
+                        letter-spacing: 0.04em;
+                        margin-bottom: 0.5rem;
+                    "
+                >
+                    POCI
+                </h1>
+                <p style="font-size: 0.9rem; opacity: 0.85; line-height: 1.65">
+                    Pengelolaan Operasional Catatan Inventaris<br />BPS
+                    Kabupaten Tegal
+                </p>
+                <div
+                    style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 1rem;
+                        margin-top: 2.5rem;
+                        width: 100%;
+                        max-width: 300px;
+                    "
+                >
+                    <div
+                        style="
+                            background: rgba(255, 255, 255, 0.12);
+                            border-radius: 12px;
+                            padding: 0.85rem;
+                        "
+                    >
+                        <div style="font-size: 1.35rem; font-weight: 800">
+                            156
+                        </div>
+                        <div
+                            style="
+                                font-size: 0.7rem;
+                                opacity: 0.7;
+                                margin-top: 0.2rem;
+                            "
+                        >
+                            Total Barang
+                        </div>
+                    </div>
+                    <div
+                        style="
+                            background: rgba(255, 255, 255, 0.12);
+                            border-radius: 12px;
+                            padding: 0.85rem;
+                        "
+                    >
+                        <div style="font-size: 1.35rem; font-weight: 800">
+                            48
+                        </div>
+                        <div
+                            style="
+                                font-size: 0.7rem;
+                                opacity: 0.7;
+                                margin-top: 0.2rem;
+                            "
+                        >
+                            Peminjaman
+                        </div>
+                    </div>
+                    <div
+                        style="
+                            background: rgba(255, 255, 255, 0.12);
+                            border-radius: 12px;
+                            padding: 0.85rem;
+                        "
+                    >
+                        <div style="font-size: 1.35rem; font-weight: 800">
+                            12
+                        </div>
+                        <div
+                            style="
+                                font-size: 0.7rem;
+                                opacity: 0.7;
+                                margin-top: 0.2rem;
+                            "
+                        >
+                            Pengguna
+                        </div>
+                    </div>
+                    <div
+                        style="
+                            background: rgba(255, 255, 255, 0.12);
+                            border-radius: 12px;
+                            padding: 0.85rem;
+                        "
+                    >
+                        <div style="font-size: 1.35rem; font-weight: 800">
+                            6
+                        </div>
+                        <div
+                            style="
+                                font-size: 0.7rem;
+                                opacity: 0.7;
+                                margin-top: 0.2rem;
+                            "
+                        >
+                            Kategori
+                        </div>
+                    </div>
                 </div>
             </div>
-            <h2 style="font-size:1.6rem;font-weight:800;color:#111827;margin-bottom:.3rem;">Selamat Datang 👋</h2>
-            <p style="font-size:.85rem;color:#6b7280;margin-bottom:1.5rem;">Masuk ke sistem POCI untuk mengelola inventaris</p>
-            <div class="demo-note">⚠️ <strong>Demo</strong> — Klik Login untuk masuk</div>
-            <div style="display:flex;flex-direction:column;gap:.85rem;">
-                <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label">Email</label>
-                    <input type="email" value="admin@bps.go.id" class="form-input">
+            <div
+                style="
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 3rem;
+                    background: white;
+                "
+            >
+                <div style="width: 100%; max-width: 380px">
+                    <div
+                        style="
+                            display: flex;
+                            align-items: center;
+                            gap: 0.75rem;
+                            margin-bottom: 2rem;
+                        "
+                    >
+                        <img
+                            src="/images/bps.svg"
+                            style="height: 38px; width: auto"
+                            alt="BPS"
+                        />
+                        <div>
+                            <div
+                                style="
+                                    font-size: 0.85rem;
+                                    font-weight: 700;
+                                    color: #111827;
+                                "
+                            >
+                                Badan Pusat Statistik
+                            </div>
+                            <div style="font-size: 0.72rem; color: #6b7280">
+                                Kabupaten Tegal
+                            </div>
+                        </div>
+                    </div>
+                    <h2
+                        style="
+                            font-size: 1.6rem;
+                            font-weight: 800;
+                            color: #111827;
+                            margin-bottom: 0.3rem;
+                        "
+                    >
+                        Selamat Datang 👋
+                    </h2>
+                    <p
+                        style="
+                            font-size: 0.85rem;
+                            color: #6b7280;
+                            margin-bottom: 1.5rem;
+                        "
+                    >
+                        Masuk ke sistem POCI untuk mengelola inventaris
+                    </p>
+                    <div class="demo-note">
+                        ⚠️ <strong>Demo</strong> — Klik Login untuk masuk
+                    </div>
+                    <div
+                        style="
+                            display: flex;
+                            flex-direction: column;
+                            gap: 0.85rem;
+                        "
+                    >
+                        <div class="form-group" style="margin-bottom: 0">
+                            <label class="form-label">Email</label>
+                            <input
+                                type="email"
+                                value="admin@bps.go.id"
+                                class="form-input"
+                            />
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0">
+                            <label class="form-label">Password</label>
+                            <input
+                                type="password"
+                                value="••••••••"
+                                class="form-input"
+                            />
+                        </div>
+                        <a href="../dashboard.html">
+                            <button
+                                class="btn btn-amber"
+                                style="
+                                    width: 100%;
+                                    justify-content: center;
+                                    padding: 0.75rem;
+                                    font-size: 0.9rem;
+                                    margin-top: 0.35rem;
+                                "
+                            >
+                                Masuk ke Dashboard
+                            </button>
+                        </a>
+                    </div>
                 </div>
-                <div class="form-group" style="margin-bottom:0;">
-                    <label class="form-label">Password</label>
-                    <input type="password" value="••••••••" class="form-input">
-                </div>
-                <a href="../dashboard.html">
-                    <button class="btn btn-amber" style="width:100%;justify-content:center;padding:.75rem;font-size:.9rem;margin-top:.35rem;">
-                        <svg class="" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg> Masuk ke Dashboard
-                    </button>
-                </a>
             </div>
         </div>
-    </div>
-</div>
-<div class="demo-badge">🎓 Portfolio Demo</div>
-</body></html>
+        <div class="demo-badge">🎓 Portfolio Demo</div>
+    </body>
+</html>
